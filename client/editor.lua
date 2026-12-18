@@ -1,6 +1,6 @@
 RegisterCommand('record', function()
     StartRecording(1)
-    TriggerEvent('QBCore:Notify', Lang:t('editor.started'), 'success')
+    TriggerEvent('Ascend:Notify', Lang:t('editor.started'), 'success')
 end, false)
 
 RegisterCommand('clip', function()
@@ -9,16 +9,16 @@ end, false)
 
 RegisterCommand('saveclip', function()
     StopRecordingAndSaveClip()
-    TriggerEvent('QBCore:Notify', Lang:t('editor.save'), 'success')
+    TriggerEvent('Ascend:Notify', Lang:t('editor.save'), 'success')
 end, false)
 
 RegisterCommand('delclip', function()
     StopRecordingAndDiscardClip()
-    TriggerEvent('QBCore:Notify', Lang:t('editor.delete'), 'error')
+    TriggerEvent('Ascend:Notify', Lang:t('editor.delete'), 'error')
 end, false)
 
 RegisterCommand('editor', function()
     NetworkSessionLeaveSinglePlayer()
     ActivateRockstarEditor()
-    TriggerEvent('QBCore:Notify', Lang:t('editor.editor'), 'error')
+    TriggerEvent('Ascend:Notify', Lang:t('editor.editor'), 'error')
 end, false)

@@ -1,6 +1,6 @@
 local disableShuffle = true
 
-RegisterNetEvent('QBCore:Client:EnteredVehicle', function(data)
+RegisterNetEvent('Ascend:Client:EnteredVehicle', function(data)
     local ped = PlayerPedId()
     while IsPedInAnyVehicle(ped, false) do
         local sleep = 100

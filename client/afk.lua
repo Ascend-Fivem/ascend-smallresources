@@ -13,7 +13,7 @@ local timeMinutes = {
 }
 
 local function updatePermissionLevel()
-    QBCore.Functions.TriggerCallback('qb-afkkick:server:GetPermissions', function(userGroups)
+    Ascend.Functions.TriggerCallback('ascend-afkkick:server:GetPermissions', function(userGroups)
         for k in pairs(userGroups) do
             if Config.AFK.ignoredGroups[k] then
                 checkUser = false
@@ -24,16 +24,16 @@ local function updatePermissionLevel()
     end)
 end
 
-RegisterNetEvent('QBCore:Client:OnPlayerLoaded', function()
+RegisterNetEvent('Ascend:Client:OnPlayerLoaded', function()
     updatePermissionLevel()
     isLoggedIn = true
 end)
 
-RegisterNetEvent('QBCore:Client:OnPlayerUnload', function()
+RegisterNetEvent('Ascend:Client:OnPlayerUnload', function()
     isLoggedIn = false
 end)
 
-RegisterNetEvent('QBCore:Client:OnPermissionUpdate', function()
+RegisterNetEvent('Ascend:Client:OnPermissionUpdate', function()
     updatePermissionLevel()
 end)
 
@@ -50,9 +50,9 @@ CreateThread(function()
                             if time > 0 then
                                 local _type = timeMinutes[tostring(time)]
                                 if _type == 'minutes' then
-                                    QBCore.Functions.Notify(Lang:t('afk.will_kick') .. math.ceil(time / 60) .. Lang:t('afk.time_minutes'), 'error', 10000)
+                                    Ascend.Functions.Notify(Lang:t('afk.will_kick') .. math.ceil(time / 60) .. Lang:t('afk.time_minutes'), 'error', 10000)
                                 elseif _type == 'seconds' then
-                                    QBCore.Functions.Notify(Lang:t('afk.will_kick') .. time .. Lang:t('afk.time_seconds'), 'error', 10000)
+                                    Ascend.Functions.Notify(Lang:t('afk.will_kick') .. time .. Lang:t('afk.time_seconds'), 'error', 10000)
                                 end
                                 time -= 10
                             else

@@ -81,7 +81,7 @@ if Config.Disable.idleCamera then
     end)
 end
 
-RegisterNetEvent('QBCore:Client:DrawWeapon', function()
+RegisterNetEvent('Ascend:Client:DrawWeapon', function()
     local sleep
     while true do
         sleep = 500
@@ -136,7 +136,7 @@ CreateThread(function()
     end
 end)
 
-RegisterNetEvent('QBCore:Client:EnteredVehicle', function(data)
+RegisterNetEvent('Ascend:Client:EnteredVehicle', function(data)
     if Config.Disable.carRadio then
         SetVehRadioStation(data.vehicle, 'OFF')
     end
