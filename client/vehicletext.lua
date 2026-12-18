@@ -1,5 +1,5 @@
 CreateThread(function()
-    for _, v in pairs(QBCore.Shared.Vehicles) do
+    for _, v in pairs(Ascend.Shared.Vehicles) do
         local text
         local name = string.lower(v.name)
         local brand = string.lower(v.brand)
