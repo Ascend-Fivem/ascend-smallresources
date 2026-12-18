@@ -2,7 +2,7 @@ RegisterNetEvent('tackle:server:TacklePlayer', function(playerId)
     TriggerClientEvent('tackle:client:GetTackled', playerId)
 end)
 
-Asend.Commands.Add('id', 'Check Your ID #', {}, false, function(source)
+Ascend.Commands.Add('id', 'Check Your ID #', {}, false, function(source)
     TriggerClientEvent('Asend:Notify', source, 'ID: ' .. source)
 end)
 
