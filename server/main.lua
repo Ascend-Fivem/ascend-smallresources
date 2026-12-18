@@ -3,7 +3,7 @@ RegisterNetEvent('tackle:server:TacklePlayer', function(playerId)
 end)
 
 Ascend.Commands.Add('id', 'Check Your ID #', {}, false, function(source)
-    TriggerClientEvent('Asend:Notify', source, 'ID: ' .. source)
+    TriggerClientEvent('Ascend:Notify', source, 'ID: ' .. source)
 end)
 
 Ascend.Functions.CreateUseableItem('harness', function(source, item)
@@ -19,7 +19,7 @@ RegisterNetEvent('equip:harness', function(item)
         Player.SetInventory(Player.PlayerData.items)
     elseif Player.PlayerData.items[item.slot].info.uses == 1 then
         exports['ascend-inventory']:RemoveItem(src, 'harness', 1, false, 'equip:harness')
-        TriggerClientEvent('ascend-inventory:client:ItemBox', src, Asend.Shared.Items['harness'], 'remove')
+        TriggerClientEvent('ascend-inventory:client:ItemBox', src, Ascend.Shared.Items['harness'], 'remove')
     else
         Player.PlayerData.items[item.slot].info.uses -= 1
         Player.SetInventory(Player.PlayerData.items)
@@ -49,10 +49,10 @@ RegisterNetEvent('ascend-carwash:server:washCar', function()
     elseif Player.RemoveMoney('bank', Config.CarWash.defaultPrice, 'car-washed') then
         TriggerClientEvent('ascend-carwash:client:washCar', src)
     else
-        TriggerClientEvent('Asend:Notify', src, Lang:t('error.dont_have_enough_money'), 'error')
+        TriggerClientEvent('Ascend:Notify', src, Lang:t('error.dont_have_enough_money'), 'error')
     end
 end)
 
-Asend.Functions.CreateCallback('smallresources:server:GetCurrentPlayers', function(_, cb)
+Ascend.Functions.CreateCallback('smallresources:server:GetCurrentPlayers', function(_, cb)
     cb(#GetPlayers())
 end)
