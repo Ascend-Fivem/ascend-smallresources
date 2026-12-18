@@ -25,7 +25,7 @@ RegisterNetEvent('equip:harness', function(item)
         Player.SetInventory(Player.PlayerData.items)
     end
 end)
-
+ 
 RegisterNetEvent('seatbelt:DoHarnessDamage', function(hp, data)
     local src = source
     local Player = exports['ascend-base']:GetPlayer(src)
