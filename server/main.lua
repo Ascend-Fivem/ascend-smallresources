@@ -6,7 +6,7 @@ Ascend.Commands.Add('id', 'Check Your ID #', {}, false, function(source)
     TriggerClientEvent('Asend:Notify', source, 'ID: ' .. source)
 end)
 
-Asend.Functions.CreateUseableItem('harness', function(source, item)
+Ascend.Functions.CreateUseableItem('harness', function(source, item)
     TriggerClientEvent('seatbelt:client:UseHarness', source, item)
 end)
 
