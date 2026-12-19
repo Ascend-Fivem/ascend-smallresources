@@ -59,21 +59,20 @@ RegisterNetEvent('vehiclepush:client:push', function(veh)
     end
 end)
 
-CreateThread(function()
-    exports['ascend-target']:AddTargetBone({ 'bonnet', 'boot' }, {
-        options = {
-            {
-                icon = 'fas fa-wrench',
-                label = 'Push Vehicle',
-                action = function(entity)
-                    if GetEntityHealth(entity) > Config.DamageNeeded then
-                        Ascend.Functions.Notify(Lang:t('pushcar.notDamaged'), 'error')
-                        return
-                    end
-                    TriggerEvent('vehiclepush:client:push', entity)
-                end,
-                distance = 1.3
-            }
-        }
-    })
-end)
+exports.ox_target:addGlobalVehicle({
+    {
+        name = 'ascend-smallresources:pushVehicle',
+        icon = 'fas fa-wrench',
+        label = 'Push Vehicle',
+        bones = { 'bonnet', 'boot' },
+        distance = 1.3,
+        onSelect = function(data)
+            if GetEntityHealth(data.entity) > Config.DamageNeeded then
+                Ascend.Functions.Notify(Lang:t('pushcar.notDamaged'), 'error')
+                return
+            end
+
+            TriggerEvent('vehiclepush:client:push', data.entity)
+        end
+    }
+})
