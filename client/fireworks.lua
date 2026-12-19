@@ -42,12 +42,12 @@ local function startFirework(asset, coords)
     CreateThread(function()
         while fireworkTime > 0 do
             if #(pedCoords - vector3(coords.x, coords.y, coords.z)) < 50.0 then
-                exports['qb-core']:DrawText(Lang:t('firework.time_left') .. ' ' .. fireworkTime)
+                exports['ascend-base']:DrawText(Lang:t('firework.time_left') .. ' ' .. fireworkTime)
             end
             Wait(1000)
             fireworkTime -= 1
         end
-        exports['qb-core']:HideText()
+        exports['ascend-base']:HideText()
         UseParticleFxAssetNextCall('scr_indep_fireworks')
         for _ = 1, math.random(5, 10), 1 do
             local firework = fireworkList[asset][math.random(1, #fireworkList[asset])]
@@ -79,7 +79,7 @@ CreateThread(function()
 end)
 
 RegisterNetEvent('fireworks:client:UseFirework', function(itemName, assetName)
-    QBCore.Functions.Progressbar('spawn_object', Lang:t('firework.place_progress'), 3000, false, true, {
+    Ascend.Functions.Progressbar('spawn_object', Lang:t('firework.place_progress'), 3000, false, true, {
         disableMovement = true,
         disableCarMovement = true,
         disableMouse = false,
@@ -91,11 +91,11 @@ RegisterNetEvent('fireworks:client:UseFirework', function(itemName, assetName)
     }, {}, {}, function() -- Done
         StopAnimTask(PlayerPedId(), 'anim@narcotics@trash', 'drop_front', 1.0)
         TriggerServerEvent('consumables:server:UseFirework', itemName)
-        TriggerEvent('qb-inventory:client:ItemBox', QBCore.Shared.Items[itemName], 'remove')
+        TriggerEvent('ascend-inventory:client:ItemBox', Ascend.Shared.Items[itemName], 'remove')
         local pos = GetEntityCoords(PlayerPedId())
         startFirework(assetName, pos)
     end, function() -- Cancel
         StopAnimTask(PlayerPedId(), 'anim@narcotics@trash', 'drop_front', 1.0)
-        QBCore.Functions.Notify(Lang:t('firework.canceled'), 'error')
+        Ascend.Functions.Notify(Lang:t('firework.canceled'), 'error')
     end)
 end)

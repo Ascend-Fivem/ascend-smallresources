@@ -81,14 +81,24 @@ if Config.Disable.idleCamera then
     end)
 end
 
-RegisterNetEvent('QBCore:Client:DrawWeapon', function()
-    local sleep
-    while true do
-        sleep = 500
+local drawWeaponLoopId = 0
+
+-- ascend-weapons fires this before it hands the weapon over, so the first check can still see
+-- WEAPON_UNARMED: stop only after two unarmed checks in a row, as weapdraw.lua does.
+RegisterNetEvent('ascend-weapons:client:DrawWeapon', function()
+    drawWeaponLoopId += 1
+    local loopId = drawWeaponLoopId
+    local unarmedChecks = 0
+    while loopId == drawWeaponLoopId do
+        local sleep = 500
         local ped = PlayerPedId()
         local weapon = GetSelectedPedWeapon(ped)
-        if weapon ~= `WEAPON_UNARMED` then
-            if IsPedArmed(ped, 6) then
+        if weapon == `WEAPON_UNARMED` then
+            unarmedChecks += 1
+            if unarmedChecks >= 2 then break end
+        else
+            unarmedChecks = 0
+            if Config.Disable.pistolWhipping and IsPedArmed(ped, 6) then
                 sleep = 0
                 DisableControlAction(1, 140, true)
                 DisableControlAction(1, 141, true)
@@ -96,12 +106,8 @@ RegisterNetEvent('QBCore:Client:DrawWeapon', function()
             end
 
             if weapon == `WEAPON_FIREEXTINGUISHER` or weapon == `WEAPON_PETROLCAN` then
-                if IsPedShooting(ped) then
-                    SetPedInfiniteAmmo(ped, true, weapon)
-                end
+                SetPedInfiniteAmmo(ped, true, weapon)
             end
-        else
-            break
         end
         Wait(sleep)
     end
@@ -136,7 +142,7 @@ CreateThread(function()
     end
 end)
 
-RegisterNetEvent('QBCore:Client:EnteredVehicle', function(data)
+RegisterNetEvent('Ascend:Client:EnteredVehicle', function(data)
     if Config.Disable.carRadio then
         SetVehRadioStation(data.vehicle, 'OFF')
     end

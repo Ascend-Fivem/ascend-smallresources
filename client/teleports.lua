@@ -24,7 +24,7 @@ local function teleportMenu(zones, currentZone)
             }
         end
     end
-    exports['qb-menu']:showHeader(menu)
+    exports['ascend-menu']:showHeader(menu)
 end
 
 CreateThread(function()
