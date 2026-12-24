@@ -17,7 +17,7 @@ local function washLoop()
                     end
                     listen = false
                     break
-                end
+                end 
             end
             Wait(0)
         end
