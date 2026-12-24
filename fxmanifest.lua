@@ -7,6 +7,7 @@ description 'Various small code snippets compiled into one resource for ease of 
 version '1.0.0'
 
 shared_scripts {
+    '@ascend-base/bridge/qb/names.lua', -- keep first
     '@ascend-base/shared/locale.lua',
     'locales/en.lua',
     'locales/*.lua',
@@ -28,3 +29,5 @@ files {
     'popgroups.ymt',
     'relationships.dat'
 }
+
+provide 'qb-smallresources'

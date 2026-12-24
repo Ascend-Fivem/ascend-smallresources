@@ -10,7 +10,7 @@ end
 
 for k, _ in pairs(Config.Consumables.eat) do
     Ascend.Functions.CreateUseableItem(k, function(source, item)
-        if not exports['ascend-inventory']:RemoveItem(source, item.name, 1, item.slot, 'qb-smallresources:consumables:eat') then return end
+        if not exports['ascend-inventory']:RemoveItem(source, item.name, 1, item.slot, 'ascend-smallresources:consumables:eat') then return end
         TriggerClientEvent('consumables:client:Eat', source, item.name)
     end)
 end
@@ -18,7 +18,7 @@ end
 ----------- / Drink
 for k, _ in pairs(Config.Consumables.drink) do
     Ascend.Functions.CreateUseableItem(k, function(source, item)
-        if not exports['ascend-inventory']:RemoveItem(source, item.name, 1, item.slot, 'qb-smallresources:consumables:drink') then return end
+        if not exports['ascend-inventory']:RemoveItem(source, item.name, 1, item.slot, 'ascend-smallresources:consumables:drink') then return end
         TriggerClientEvent('consumables:client:Drink', source, item.name)
     end)
 end
@@ -26,21 +26,21 @@ end
 ----------- / Custom
 for k, _ in pairs(Config.Consumables.custom) do
     Ascend.Functions.CreateUseableItem(k, function(source, item)
-        if not exports['ascend-inventory']:RemoveItem(source, item.name, 1, item.slot, 'qb-smallresources:consumables:custom') then return end
+        if not exports['ascend-inventory']:RemoveItem(source, item.name, 1, item.slot, 'ascend-smallresources:consumables:custom') then return end
         TriggerClientEvent('consumables:client:Custom', source, item.name)
     end)
 end
 
 local function createItem(name, type)
     Ascend.Functions.CreateUseableItem(name, function(source, item)
-        if not exports['ascend-inventory']:RemoveItem(source, item.name, 1, item.slot, 'qb-smallresources:consumables:createItem') then return end
+        if not exports['ascend-inventory']:RemoveItem(source, item.name, 1, item.slot, 'ascend-smallresources:consumables:createItem') then return end
         TriggerClientEvent('consumables:client:' .. type, source, item.name)
     end)
 end
 ----------- / Drug
 
 Ascend.Functions.CreateUseableItem('joint', function(source, item)
-    if not exports['ascend-inventory']:RemoveItem(source, item.name, 1, item.slot, 'qb-smallresources:joint') then return end
+    if not exports['ascend-inventory']:RemoveItem(source, item.name, 1, item.slot, 'ascend-smallresources:joint') then return end
     TriggerClientEvent('consumables:client:UseJoint', source)
 end)
 
@@ -88,7 +88,7 @@ Ascend.Functions.CreateUseableItem('binoculars', function(source)
 end)
 
 Ascend.Functions.CreateUseableItem('parachute', function(source, item)
-    if not exports['ascend-inventory']:RemoveItem(source, item.name, 1, item.slot, 'qb-smallresources:parachute') then return end
+    if not exports['ascend-inventory']:RemoveItem(source, item.name, 1, item.slot, 'ascend-smallresources:parachute') then return end
     TriggerClientEvent('consumables:client:UseParachute', source)
 end)
 
